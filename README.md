@@ -1,6 +1,6 @@
 # Zomato Consumer Behavior & Marketing CPA Analytics
 
-> **Live Interactive Dashboard:** [https://Rishi2000000.github.io/demos/zomato-marketing-cpa-analytics/](https://Rishi2000000.github.io/demos/zomato-marketing-cpa-analytics/)
+> **Live Interactive Dashboard:** [https://rishi2000000.github.io/zomato-marketing-cpa-analytics/](https://rishi2000000.github.io/zomato-marketing-cpa-analytics/)
 
 Customer segmentation (RFM), meal-window demand analysis, and marketing funnel CPA/ROI modeling across **10,500 sessions** and **5,105 completed orders**.
 
