@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Consumer Behavior &amp; Marketing CPA Analytics — Rishi Kumar | Data Analyst</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #080a0d; --bg-elevated: #0e1217; --bg-card: rgba(15,19,24,0.88);
+      --border: rgba(255,255,255,0.09); --text: #f3f5f7; --text-muted: #a1aab6;
+      --text-subtle: #6e7784; --accent: #34d399; --accent-soft: rgba(52,211,153,0.12);
+      --accent-border: rgba(52,211,153,0.3); --warm: #f59e0b; --warm-soft: rgba(245,158,11,0.12);
+      --sky: #38bdf8; --rose: #fb7185;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f7f6; --bg-elevated: #ffffff; --bg-card: rgba(255,255,255,0.92);
+      --border: rgba(14,19,24,0.1); --text: #0e1318; --text-muted: #4b5563;
+      --text-subtle: #64707f; --accent: #059669; --accent-soft: rgba(5,150,105,0.09);
+      --accent-border: rgba(5,150,105,0.28); --warm: #d97706; --warm-soft: rgba(217,119,6,0.1);
+      --sky: #0284c7; --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      background-image: radial-gradient(600px circle at 80% 5%, rgba(52,211,153,0.09), transparent 60%);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted);
+    }
+    .pill:hover { border-color: var(--accent-border); color: var(--accent); }
+    .pill.primary { background: var(--accent); color: #041b13; border-color: transparent; }
+    .badge {
+      display: inline-block; font-family: ui-monospace, monospace; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+    }
+    h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin: 10px 0 8px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--text-muted); max-width: 780px; margin: 0 0 16px; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tag {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px;
+      border-radius: 6px; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 26px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.warm { color: var(--warm); }
+    .kpi-lbl { font-family: ui-monospace, monospace; font-size: 11px; text-transform: uppercase; color: var(--text-subtle); }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .chart-box { position: relative; height: 290px; }
+    h2 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    ul.insights { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 14px; }
+    ul.insights li { margin-bottom: 8px; }
+    pre {
+      margin: 0; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+      overflow-x: auto; font-size: 12px; color: var(--text-muted); max-height: 290px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-family: ui-monospace, monospace; font-size: 11px; text-transform: uppercase; color: var(--text-subtle); }
+    .tbl-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="pill" href="../../index.html">← Portfolio</a>
+        <a class="pill primary" href="https://github.com/rishikumar-sudo/zomato-marketing-cpa-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        
+      </div>
+      <button id="themeBtn" class="pill" type="button">Toggle Light/Dark</button>
+    </div>
+
+    <span class="badge">CV Project · Marketing Funnel &amp; RFM</span>
+    <h1>Zomato Consumer Behavior &amp; Marketing CPA Analytics</h1>
+    <p class="subtitle">Funnel, meal-window, and RFM segmentation analysis across 10,500 sessions (5,105 orders), modeling 14.7% CPA reduction and 26.5% ROI lift.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQLite</span><span class="tag">RFM Segmentation</span><span class="tag">Funnel Analytics</span><span class="tag">CPA Modeling</span></div>
+
+    <section class="kpis"><div class="card"><div class="kpi-val ">10,500</div><div class="kpi-lbl">Sessions Tracked</div><div class="kpi-sub">5,105 orders (48.62%)</div></div><div class="card"><div class="kpi-val warm">INR 35.34</div><div class="kpi-lbl">Baseline Blended CPA</div><div class="kpi-sub">Optimized: INR 30.13</div></div><div class="card"><div class="kpi-val accent">-14.7%</div><div class="kpi-lbl">CPA Reduction Modeled</div><div class="kpi-sub">Channel + peak reallocation</div></div><div class="card"><div class="kpi-val accent">+26.5%</div><div class="kpi-lbl">Campaign ROI Lift</div><div class="kpi-sub">188.35% -&gt; 238.22%</div></div></section>
+
+    <section class="charts">
+      <div class="card">
+        <h2>Channel Conversion % vs CPA (INR)</h2>
+        <div class="chart-box"><canvas id="chart1"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Order Volume by Meal Window</h2>
+        <div class="chart-box"><canvas id="chart2"></canvas></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Key Analytical Findings &amp; Recommendations</h2>
+        <ul class="insights"><li>Dinner (19-23) and Lunch (12-15) account for the highest order density and conversion efficiency.</li><li>Push/CRM and Organic channels convert significantly higher with sub-INR 15 CPA compared to paid social.</li><li>Shifting 15% of off-peak paid spend into high-intent CRM/peak windows lowers blended CPA by 14.7% and lifts campaign ROI by 26.5%.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Verified Funnel &amp; CPA SQL (sql/funnel_cpa_queries.sql)</h2>
+        <pre><code>-- Verified SQL queries for Zomato Consumer Behavior &amp; Marketing CPA Analytics
+
+-- 1. Marketing Funnel &amp; Channel CPA / ROAS Summary
+SELECT
+    channel,
+    COUNT(*) AS total_sessions,
+    SUM(added_to_cart) AS cart_adds,
+    SUM(completed_order) AS orders,
+    ROUND(100.0 * SUM(completed_order) / COUNT(*), 2) AS session_to_order_pct,
+    ROUND(SUM(session_marketing_cost) / NULLIF(SUM(completed_order), 0), 2) AS cpa_inr,
+    ROUND(SUM(net_revenue) / NULLIF(SUM(session_marketing_cost), 0), 2) AS roas
+FROM zomato_orders
+GROUP BY channel
+ORDER BY session_to_order_pct DESC;
+
+-- 2. Peak Meal Window Conversion Ranking
+WITH window_perf AS (
+    SELECT
+        meal_window,
+        COUNT(*) AS sessions,
+        SUM(completed_order) AS orders,
+        ROUND(SUM(net_revenue), 2) AS net_revenue
+    FROM zomato_orders
+    GROUP BY meal_window
+)
+SELECT
+    meal_window,
+    sessions,
+    orders,
+    ROUND(100.0 * orders / sessions, 2) AS conversion_pct,
+    net_revenue,
+    RANK() OVER (ORDER BY orders DESC) AS volume_rank
+FROM window_perf;
+
+-- 3. High-Conversion Cuisine Categories by Discount Tier
+SELECT
+    cuisine,
+    CASE WHEN discount_pct &gt;= 15 THEN &#x27;15%+ Promo&#x27; ELSE &#x27;Low/No Promo&#x27; END AS promo_tier,
+    COUNT(*) AS sessions,
+    SUM(completed_order) AS orders,
+    ROUND(100.0 * AVG(completed_order), 2) AS conversion_pct,
+    ROUND(AVG(CASE WHEN completed_order = 1 THEN net_revenue END), 2) AS avg_net_aov
+FROM zomato_orders
+GROUP BY 1, 2
+ORDER BY conversion_pct DESC;
+</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Channel Performance Matrix</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Sessions</th><th>Orders</th><th>Conv %</th><th>CPA (INR)</th><th>ROAS</th></tr></thead>
+          <tbody><tr><td>Push / CRM</td><td>2025</td><td>1067</td><td>52.69%</td><td>10.43</td><td>38.03x</td></tr><tr><td>Instagram Ads</td><td>2648</td><td>1290</td><td>48.72%</td><td>57.43</td><td>6.73x</td></tr><tr><td>Organic Search</td><td>1821</td><td>865</td><td>47.5%</td><td>5.29</td><td>74.25x</td></tr><tr><td>Influencer Referral</td><td>1081</td><td>510</td><td>47.18%</td><td>40.25</td><td>9.52x</td></tr><tr><td>Paid Search</td><td>2925</td><td>1373</td><td>46.94%</td><td>51.05</td><td>7.76x</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SPEC = {"chart1": {"title": "Channel Conversion % vs CPA (INR)", "type": "bar", "labels": ["Push / CRM", "Instagram Ads", "Organic Search", "Influencer Referral", "Paid Search"], "datasets": [{"label": "Conversion %", "data": [52.69, 48.72, 47.5, 47.18, 46.94], "color": "#34d399"}, {"label": "CPA (INR)", "data": [10.43, 57.43, 5.29, 40.25, 51.05], "color": "#f59e0b"}]}, "chart2": {"title": "Order Volume by Meal Window", "type": "bar", "horizontal": true, "labels": ["Dinner (19-23)", "Lunch (12-15)", "Snacks (16-18)", "Late Night (23-2)", "Breakfast (8-11)"], "datasets": [{"label": "Completed Orders", "data": [2217, 1480, 500, 488, 420], "color": "#38bdf8"}]}};
+    const btn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      renderCharts();
+    });
+
+    let c1, c2;
+    function renderCharts() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const txt = isLight ? '#4b5563' : '#a1aab6';
+      const grid = isLight ? 'rgba(14,19,24,0.08)' : 'rgba(255,255,255,0.08)';
+      if (c1) c1.destroy();
+      if (c2) c2.destroy();
+
+      const palette = ['#34d399', '#f59e0b', '#38bdf8', '#a78bfa', '#fb7185', '#2dd4bf'];
+      const makeCfg = (ch) => ({
+        type: ch.type,
+        data: {
+          labels: ch.labels,
+          datasets: ch.datasets.map((ds, i) => ({
+            label: ds.label,
+            data: ds.data,
+            backgroundColor: ch.type === 'doughnut' ? palette : (ds.color || palette[i % palette.length] + 'bb'),
+            borderColor: ch.type === 'doughnut' ? 'transparent' : (ds.color || palette[i % palette.length]),
+            borderWidth: ch.type === 'line' ? 2.5 : 1,
+            tension: 0.32,
+            borderRadius: ch.type === 'bar' ? 6 : 0,
+            fill: ch.type === 'line' ? false : true,
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: ch.horizontal ? 'y' : 'x',
+          plugins: {
+            legend: { labels: { color: txt, boxWidth: 12 } }
+          },
+          scales: ch.type === 'doughnut' ? {} : {
+            x: { ticks: { color: txt }, grid: { color: grid } },
+            y: { ticks: { color: txt }, grid: { color: grid } }
+          }
+        }
+      });
+      c1 = new Chart(document.getElementById('chart1'), makeCfg(SPEC.chart1));
+      c2 = new Chart(document.getElementById('chart2'), makeCfg(SPEC.chart2));
+    }
+    renderCharts();
+  </script>
+</body>
+</html>

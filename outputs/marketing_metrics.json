@@ -1,0 +1,189 @@
+{
+  "total_sessions": 10500,
+  "added_to_cart": 7195,
+  "completed_orders": 5105,
+  "overall_conversion_pct": 48.62,
+  "total_net_revenue": 2000734.07,
+  "total_marketing_spend": 180403.93,
+  "blended_cpa": 35.34,
+  "optimized_cpa": 30.13,
+  "cpa_improvement_pct": 14.7,
+  "blended_roi_pct": 188.35,
+  "optimized_roi_pct": 238.22,
+  "roi_lift_pct": 26.5,
+  "by_channel": [
+    {
+      "channel": "Push / CRM",
+      "sessions": 2025,
+      "carts": 1510,
+      "orders": 1067,
+      "spend": 11130.92,
+      "net_revenue": 423310.77,
+      "margin": 110060.77,
+      "conversion_pct": 52.69,
+      "cpa": 10.43,
+      "roas": 38.03
+    },
+    {
+      "channel": "Instagram Ads",
+      "sessions": 2648,
+      "carts": 1817,
+      "orders": 1290,
+      "spend": 74079.18,
+      "net_revenue": 498542.59,
+      "margin": 129621.1,
+      "conversion_pct": 48.72,
+      "cpa": 57.43,
+      "roas": 6.73
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 1821,
+      "carts": 1210,
+      "orders": 865,
+      "spend": 4571.97,
+      "net_revenue": 339490.44,
+      "margin": 88267.46,
+      "conversion_pct": 47.5,
+      "cpa": 5.29,
+      "roas": 74.25
+    },
+    {
+      "channel": "Influencer Referral",
+      "sessions": 1081,
+      "carts": 723,
+      "orders": 510,
+      "spend": 20527.65,
+      "net_revenue": 195489.59,
+      "margin": 50827.24,
+      "conversion_pct": 47.18,
+      "cpa": 40.25,
+      "roas": 9.52
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 2925,
+      "carts": 1935,
+      "orders": 1373,
+      "spend": 70094.21,
+      "net_revenue": 543900.68,
+      "margin": 141414.32,
+      "conversion_pct": 46.94,
+      "cpa": 51.05,
+      "roas": 7.76
+    }
+  ],
+  "by_meal_window": [
+    {
+      "meal_window": "Dinner (19-23)",
+      "sessions": 4182,
+      "orders": 2217,
+      "net_revenue": 866762.0,
+      "conversion_pct": 53.01
+    },
+    {
+      "meal_window": "Lunch (12-15)",
+      "sessions": 2888,
+      "orders": 1480,
+      "net_revenue": 579918.0,
+      "conversion_pct": 51.25
+    },
+    {
+      "meal_window": "Snacks (16-18)",
+      "sessions": 1244,
+      "orders": 500,
+      "net_revenue": 198478.0,
+      "conversion_pct": 40.19
+    },
+    {
+      "meal_window": "Late Night (23-2)",
+      "sessions": 1180,
+      "orders": 488,
+      "net_revenue": 194261.0,
+      "conversion_pct": 41.36
+    },
+    {
+      "meal_window": "Breakfast (8-11)",
+      "sessions": 1006,
+      "orders": 420,
+      "net_revenue": 161316.0,
+      "conversion_pct": 41.75
+    }
+  ],
+  "by_cuisine": [
+    {
+      "cuisine": "Biryani & Bowls",
+      "sessions": 2293,
+      "orders": 1206,
+      "avg_aov": 437.0,
+      "net_revenue": 462296.0,
+      "conversion_pct": 52.59
+    },
+    {
+      "cuisine": "Pizza & Fast Food",
+      "sessions": 1661,
+      "orders": 869,
+      "avg_aov": 515.0,
+      "net_revenue": 390535.0,
+      "conversion_pct": 52.32
+    },
+    {
+      "cuisine": "Desserts",
+      "sessions": 856,
+      "orders": 422,
+      "avg_aov": 394.0,
+      "net_revenue": 146318.0,
+      "conversion_pct": 49.3
+    },
+    {
+      "cuisine": "Chinese & Asian",
+      "sessions": 1838,
+      "orders": 850,
+      "avg_aov": 391.0,
+      "net_revenue": 292554.0,
+      "conversion_pct": 46.25
+    },
+    {
+      "cuisine": "Healthy & Salads",
+      "sessions": 1008,
+      "orders": 463,
+      "avg_aov": 386.0,
+      "net_revenue": 158190.0,
+      "conversion_pct": 45.93
+    },
+    {
+      "cuisine": "North Indian",
+      "sessions": 2844,
+      "orders": 1295,
+      "avg_aov": 485.0,
+      "net_revenue": 550842.0,
+      "conversion_pct": 45.53
+    }
+  ],
+  "rfm_segments": [
+    {
+      "segment": "Champions",
+      "customers": 317,
+      "avg_spend": 1363.0,
+      "avg_orders": 3.52
+    },
+    {
+      "segment": "Loyal Repeaters",
+      "customers": 1173,
+      "avg_spend": 890.0,
+      "avg_orders": 2.26
+    },
+    {
+      "segment": "At-Risk / Dormant",
+      "customers": 1036,
+      "avg_spend": 393.0,
+      "avg_orders": 1.0
+    },
+    {
+      "segment": "Recent First-Timers",
+      "customers": 302,
+      "avg_spend": 390.0,
+      "avg_orders": 1.0
+    }
+  ]
+}
